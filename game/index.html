@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Charter — a space exploration game</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="meter"><span class="label">FUEL</span><div class="bar"><div id="fuelFill" class="fill fuel"></div></div><span id="fuelText" class="value">100</span></div>
+      <div class="meter"><span class="label">HULL</span><div class="bar"><div id="hullFill" class="fill hull"></div></div><span id="hullText" class="value">100</span></div>
+      <div class="stat"><span class="label">CREDITS</span><span id="creditsText" class="value gold">40</span></div>
+      <div class="stat"><span class="label">SURVEY</span><span id="surveyText" class="value cyan">0%</span></div>
+      <div class="stat"><span class="label">CLOCK</span><span id="clockText" class="value">00:00</span></div>
+      <div class="stat"><span class="label">SECTOR</span><span class="value">KESTREL REACH</span></div>
+    </div>
+
+    <div id="objective"><span class="obj-tag">CONTRACT</span><span id="objectiveText">Chart the Kestrel Reach: scan and land on every world, then dock at Meridian Gate.</span></div>
+
+    <div id="logPanel">
+      <div class="panel-title">DISCOVERY LOG</div>
+      <div id="logList"></div>
+    </div>
+
+    <div id="targetCard" class="hidden">
+      <div id="targetName" class="target-name">—</div>
+      <div id="targetInfo" class="target-info">—</div>
+      <div id="targetHint" class="target-hint">—</div>
+    </div>
+
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="toast" class="hidden"></div>
+    <div id="controls">W/S thrust &amp; brake · A/D steer · E scan · F land · Click set course · R rescue · P pause · M sound</div>
+    <div id="scanMeter" class="hidden"><div class="scan-label" id="scanLabel">SCANNING</div><div class="bar wide"><div id="scanFill" class="fill scan"></div></div></div>
+  </div>
+
+  <div id="titleScreen" class="overlay">
+    <div class="title-block">
+      <div class="kicker">MAKE.FUN · KESTREL REACH EXPEDITION</div>
+      <h1>STARLIGHT<br>CHARTER</h1>
+      <p class="tagline">One ship. Twelve uncharted worlds. A tank of fuel and a contract to keep.</p>
+      <div class="brief">
+        <div><b>FLY</b> with W A S D or the arrow keys. Click anywhere to set a course.</div>
+        <div><b>SCAN</b> a world with E when you are close and slow. <b>LAND</b> with F to harvest it.</div>
+        <div><b>FUEL</b> burns when you thrust. Refuel at Meridian Gate or a depot. <b>HULL</b> breaks on rocks.</div>
+        <div><b>WIN</b> by charting every world and anomaly, then docking home at Meridian Gate.</div>
+      </div>
+      <button id="launchButton">LAUNCH EXPEDITION</button>
+      <div class="title-foot">A complete original game · keyboard + mouse · plays offline · no sign-in, no sound files, no network</div>
+    </div>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="end-block">
+      <h2>PAUSED</h2>
+      <p>The Reach waits. Your fuel does not burn while paused.</p>
+      <button id="resumeButton">RESUME</button>
+      <button id="restartButtonPause" class="ghost">RESTART EXPEDITION</button>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="end-block">
+      <h2 id="endTitle">SECTOR CHARTED</h2>
+      <p id="endText"></p>
+      <div id="endStats" class="end-stats"></div>
+      <button id="againButton">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
